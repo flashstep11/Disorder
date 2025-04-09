@@ -1,0 +1,5 @@
+roll_no= list((2,0,2,4,1,0,1,0,9,2))
+count_div_2 = len(list(filter(lambda x: x % 2 == 0, roll_no)))
+count_div_3 = len(list(filter(lambda x: x % 3 == 0, roll_no)))
+count_div_4 = len(list(filter(lambda x: x % 4 == 0, roll_no)))
+print(f"{count_div_2 + count_div_3 + count_div_4}")

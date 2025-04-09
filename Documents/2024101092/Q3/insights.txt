@@ -1,0 +1,23 @@
+SELECT DATE, Temperature 
+FROM MINIMUM 
+WHERE Station = 'Patiala' 
+ORDER BY Temperature 
+ASC LIMIT 1;
+SELECT DATE, Temperature 
+FROM MAXIMUM 
+WHERE Station = 'Patiala' 
+ORDER BY Temperature 
+DESC LIMIT 1;
+SELECT DATE, Temperature, Station 
+FROM MAXIMUM 
+ORDER BY Temperature
+DESC LIMIT 1;
+SELECT DATE, Temperature, Station 
+FROM MINIMUM 
+ORDER BY Temperature 
+ASC LIMIT 1;
+SELECT DATE, Temperature 
+FROM MAXIMUM 
+WHERE Station = 'Amritsar' 
+ORDER BY Temperature DESC 
+LIMIT 1;
