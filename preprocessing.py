@@ -42,8 +42,8 @@ def preprocess_data():
     
     features_to_keep = [
         'CURR_ANN_AMT', 'DAYS_TENURE', 'AGE_IN_YEARS', 'INCOME',
-        'HAS_CHILDREN', 'LENGTH_OF_RESIDENCE', 'MARITAL_STATUS',
-        'HOME_MARKET_VALUE', 'HOME_OWNER', 'COLLEGE_DEGREE', 'GOOD_CREDIT',
+        'LENGTH_OF_RESIDENCE', 'MARITAL_STATUS',
+        'COLLEGE_DEGREE',
         'LOCATION_CLUSTER', 'churn'
     ]
     df_model = df[features_to_keep].copy()
