@@ -1,0 +1,10 @@
+# Virtual environments
+myenv/
+venv/
+env/
+ENV/
+.venv/
+
+# Datasets
+archive
+*.csv
