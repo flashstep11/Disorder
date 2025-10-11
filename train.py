@@ -57,13 +57,20 @@ def train_model():
         return roc_auc_score(y_val, proba_predictions)
 
     print("🚀 3/5: Starting hyperparameter optimization with Optuna...")
-    study = optuna.create_study(direction='maximize')
-    study.optimize(objective, n_trials=20) # You can adjust n_trials
 
-    best_params = study.best_params
-    print(f"✅ Optimization complete! Best AUC: {study.best_value:.4f}")
-    print(f"Found best parameters: {best_params}")
 
+    best_params = {
+        'n_estimators': 875, 
+        'learning_rate': 0.13114963448948308, 
+        'num_leaves': 202, 
+        'max_depth': 12, 
+        'subsample': 0.7153963816791664, 
+        'colsample_bytree': 0.6307132005614821,
+        'reg_alpha': 0.4376842315871772,
+        'reg_lambda': 0.5809335540780333
+    }
+    print(f"✅ Using best parameters: {best_params}")
+    
     # 4. Train Final Model with Best Parameters
     final_model = lgb.LGBMClassifier(
         objective='binary',

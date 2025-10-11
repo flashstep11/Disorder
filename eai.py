@@ -177,18 +177,49 @@ class ChurnExplainabilityEngine:
         elif concentration_ratio > 0.5: return "MODERATE - Several contributing factors"
         else: return "LOW - Many small factors"
 
+    # --- Replace the entire old batch_explain method with this ---
+
     def batch_explain(self, customer_data: pd.DataFrame, save_path: str = None) -> List[Dict[str, Any]]:
-        """Generate explanations for multiple customers."""
+        """
+        Generate explanations for multiple customers using efficient batch processing.
+        """
         print(f"🔍 Generating explanations for {len(customer_data)} customers...")
         
+        # --- OPTIMIZATION ---
+        # 1. Get all predictions and SHAP values in one batch operation (much faster)
+        all_probabilities = self.model.predict_proba(customer_data)[:, 1]
+        all_shap_values = self.explainer.shap_values(customer_data)
+        if isinstance(all_shap_values, list):
+            all_shap_values = all_shap_values[1] # Use positive class
+        
         explanations = []
+        # 2. Now loop through the *results* to build the JSON (this part is fast)
         for idx in range(len(customer_data)):
             customer_row = customer_data.iloc[[idx]]
-            explanation = self.explain_prediction(customer_row)
+            
+            # We are now re-using the pre-calculated values, not re-calculating them
+            churn_probability = all_probabilities[idx]
+            shap_values = all_shap_values[idx:idx+1] # Keep shape for internal functions
+            
+            # --- This reuses your existing logic without re-calculating ---
+            explanation = {
+                'customer_id': int(customer_row.index[0]),
+                'churn_probability': round(float(churn_probability), 4),
+                'churn_prediction': int(churn_probability >= 0.40), # Using your threshold
+                'risk_level': self._categorize_risk(churn_probability),
+                'timestamp': datetime.now().isoformat(),
+                'feature_contributions': self._get_feature_contributions(customer_row, shap_values[0]),
+                'reasoning': self._generate_reasoning(customer_row, shap_values[0], churn_probability),
+                'retention_recommendations': self._generate_recommendations(customer_row, shap_values[0]),
+                'confidence_metrics': {
+                    'base_rate': round(float(self.explainer.expected_value[1] if isinstance(self.explainer.expected_value, list) else self.explainer.expected_value), 4),
+                    'confidence_level': self._assess_confidence(shap_values[0])
+                }
+            }
             explanations.append(explanation)
             
-            if (idx + 1) % 100 == 0:
-                print(f"  ...processed {idx + 1}/{len(customer_data)} customers")
+            if (idx + 1) % 500 == 0:
+                print(f"  ...packaged {idx + 1}/{len(customer_data)} explanations")
         
         print(f"✅ Generated {len(explanations)} explanations.")
         
