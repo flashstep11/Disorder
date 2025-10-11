@@ -17,10 +17,10 @@ def preprocess_data():
 
     # 1. Load All Data Files
     try:
-        df_customer = pd.read_csv('customer.csv')
-        df_termination = pd.read_csv('termination.csv')
-        df_demographic = pd.read_csv('demographic.csv')
-        df_address = pd.read_csv('address.csv')
+        df_customer = pd.read_csv('archive/customer.csv')
+        df_termination = pd.read_csv('archive/termination.csv')
+        df_demographic = pd.read_csv('archive/demographic.csv')
+        df_address = pd.read_csv('archive/address.csv')
         print("✅ 1/5: All data files loaded successfully!")
     except FileNotFoundError as e:
         print(f"❌ Error: {e}. Please ensure all CSV files are in the current directory.")
