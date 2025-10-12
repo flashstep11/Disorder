@@ -17,10 +17,10 @@ def preprocess_data():
 
     # 1. Load All Data Files
     try:
-        df_customer = pd.read_csv('customer.csv')
-        df_termination = pd.read_csv('termination.csv')
-        df_demographic = pd.read_csv('demographic.csv')
-        df_address = pd.read_csv('address.csv')
+        df_customer = pd.read_csv('archive/customer.csv')
+        df_termination = pd.read_csv('archive/termination.csv')
+        df_demographic = pd.read_csv('archive/demographic.csv')
+        df_address = pd.read_csv('archive/address.csv')
         print("✅ 1/5: All data files loaded successfully!")
     except FileNotFoundError as e:
         print(f"❌ Error: {e}. Please ensure all CSV files are in the current directory.")
@@ -42,8 +42,8 @@ def preprocess_data():
     
     features_to_keep = [
         'CURR_ANN_AMT', 'DAYS_TENURE', 'AGE_IN_YEARS', 'INCOME',
-        'HAS_CHILDREN', 'LENGTH_OF_RESIDENCE', 'MARITAL_STATUS',
-        'HOME_MARKET_VALUE', 'HOME_OWNER', 'COLLEGE_DEGREE', 'GOOD_CREDIT',
+        'LENGTH_OF_RESIDENCE', 'MARITAL_STATUS',
+        'COLLEGE_DEGREE',
         'LOCATION_CLUSTER', 'churn'
     ]
     df_model = df[features_to_keep].copy()
