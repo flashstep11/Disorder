@@ -1,85 +1,55 @@
-📂 Setup and Compilation Instructions
-Follow these steps to set up and run the project on your local machine.
+# Churn Prediction Dashboard - Quick Start
 
-Prerequisites
-Python: Version 3.8 or newer.
+## 📦 Step 1: Prerequisites
 
-Node.js & npm: Version 16 or newer.
+Install Node.js 16+ from [nodejs.org](https://nodejs.org/)
 
-Your dataset CSV files (customer.csv, address.csv, etc.) placed inside a folder named archive/.
+Check if installed:
+bash
+node --version
+npm --version
 
-1. Backend Setup (Flask Server)
-First, navigate to the project's root directory in your terminal.
 
-# 1. Create a Python virtual environment
-python -m venv venv
+---
 
-# 2. Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
-# On macOS/Linux:
-source venv/bin/activate
+## 🚀 Step 2: First Time Setup
 
-# 3. Install the required Python packages
-pip install -r requirements.txt
+bash
+# 1. Navigate to frontend folder
+cd frontend
 
-# 4. Run the data preprocessing script
-# This will generate 'processed_features.csv' and 'processed_target.csv'
-python preprocessing.py
-
-# 5. Run the model training script
-# This will train the model and save 'churn_model.pkl'
-python train.py
-
-# 6. Run the Flask backend server
-# The API will be available at [http://127.0.0.1:5000](http://127.0.0.1:5000)
-python app.py
-
-Your backend is now running! Leave this terminal open.
-
-2. Frontend Setup (React App)
-Open a new terminal window and navigate to the project's root directory.
-
-# 1. Install the required npm packages
+# 2. Install dependencies
 npm install
 
-# 2. Start the React development server
-# The application will open in your browser at http://localhost:3000
-npm start
+# 3. Run the app
+npm run dev
 
-Your frontend is now running and connected to the backend. You can now use the application.
 
-📋 How to Use the Application
-Load Data: Open the web application in your browser. Click the "Load Original Data" button. The dashboard will populate with an analysis of the entire customer base.
+Open *http://localhost:5173/* in your browser.
 
-Explore Insights: Use the summary cards, charts, and table filters to understand the overall churn landscape.
+---
 
-Analyze an Individual: Click "Details" on any customer in the table to open the modal. Here you can see the specific reasons for their churn risk.
+## 🔄 Step 3: Running Again (After First Time)
 
-Test a 1-on-1 Strategy: In the modal, use the "Retention Strategy Simulator" to modify actionable factors like the annual premium and click "Run Simulation" to see the impact.
+bash
+cd frontend
+npm run dev
 
-Model a Global Strategy: On the main dashboard, use the "Global Policy Simulator" to apply a percentage-based change to all customers' premiums and click "Apply" to see how it affects the entire dataset. Click "Reset" to return to the original analysis.
 
-📁 Project Structure
-.
-├── archive/
-│   ├── customer.csv
-│   ├── demographic.csv
-│   ├── address.csv
-│   └── termination.csv
-├── public/
-├── src/
-│   └── ChurnPredictionUI.js  # Main React component
-├── app.py                      # Flask backend API
-├── eai.py                      # Explainable AI Engine
-├── preprocessing.py            # Data cleaning and feature engineering
-├── train.py                    # Model training and hyperparameter tuning
-├── churn_model.pkl             # (Generated) Trained model file
-├── processed_features.csv      # (Generated) Processed data
-├── processed_target.csv        # (Generated) Processed data
-├── package.json
-└── requirements.txt
+---
 
+## ⚠ If Something Breaks
+
+bash
+cd frontend
+rm -rf node_modules package-lock.json
+npm install
+npm run dev
+
+
+---
+
+That's it! 🎉
 
 
 
