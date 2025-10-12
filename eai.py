@@ -257,7 +257,7 @@ def main():
     
     try:
         # <-- THIS LINE IS CHANGED to load only 2,000 records -->
-        all_customer_data = pd.read_csv('processed_features.csv').head(2000)
+        all_customer_data = pd.read_csv('processed_features.csv').head(10000)
         print(f"✅ Loaded a sample of {len(all_customer_data)} customer records.")
     except FileNotFoundError:
         print("❌ `processed_features.csv` not found. Please run preprocessing.py first.")
@@ -272,7 +272,7 @@ def main():
     # <-- THIS LINE IS CHANGED to save to a different file -->
     all_explanations = engine.batch_explain(
         all_customer_data,
-        save_path='sample_2k_explanations.json'
+        save_path='sample_10k_explanations.json'
     )
 
     print("\n" + "=" * 70)
@@ -288,7 +288,7 @@ def main():
     print("✅ SAMPLE ANALYSIS COMPLETE!")
     print("=" * 70)
     print("\n📊 A JSON with explanations for 2,000 customers has been saved to:")
-    print("   --> sample_2k_explanations.json")
+    print("   --> sample_10k_explanations.json")
 
 if __name__ == '__main__':
     main()

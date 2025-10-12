@@ -69,8 +69,9 @@ def train_model():
         'reg_alpha': 0.4376842315871772,
         'reg_lambda': 0.5809335540780333
     }
-    print(f"✅ Using best parameters: {best_params}")
     
+    print(f"✅ Using best parameters: {best_params}")
+
     # 4. Train Final Model with Best Parameters
     final_model = lgb.LGBMClassifier(
         objective='binary',
