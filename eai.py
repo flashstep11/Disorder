@@ -137,26 +137,61 @@ class ChurnExplainabilityEngine:
         narrative += f"of '{top_factor['feature_value']}', which significantly {top_factor['impact']}."
         return narrative
     
+    # In ChurnExplainabilityEngine class in eai.py
+
     def _generate_recommendations(self, customer_data: pd.DataFrame, shap_values: np.ndarray) -> List[str]:
-        """Generate actionable retention recommendations."""
+        """Generate actionable, context-aware retention recommendations."""
         recommendations = []
         contributions = self._get_feature_contributions(customer_data, shap_values)
-        
+        probability = self.model.predict_proba(customer_data)[0, 1]
+
+        # Filter for factors that increase risk
         risk_factors = [c for c in contributions if c['impact'] == 'increases risk']
         
         if not risk_factors:
-            return ["Customer is low risk - maintain current engagement."]
+            return ["✅ Customer is low risk - maintain current engagement."]
 
-        for factor in risk_factors[:3]:
+        # --- NEW CONTEXT-AWARE RULES ---
+        for factor in risk_factors[:3]: # Look at top 3 risk drivers
             feature = factor['feature']
-            if 'PREMIUM' in feature.upper() or 'AMT' in feature.upper():
-                recommendations.append("Offer a premium discount or flexible payment plan.")
-            elif 'TENURE' in feature.upper():
-                recommendations.append("Provide a loyalty bonus or long-term customer reward.")
-            elif 'INCOME' in feature.upper():
-                recommendations.append("Suggest a policy review to ensure best value for their budget.")
+            value_str = factor['feature_value']
+            # Convert value back to a number for checks
+            try:
+                value = float(str(value_str).replace(',', ''))
+            except ValueError:
+                value = 0
+
+            # Rule 1: High Premium
+            if 'AMT' in feature.upper():
+                recommendations.append("🚗 Review policy for potential safe driver or multi-car discounts.")
+
+            # Rule 2: Affordability Issue
+            if 'PREMIUM_TO_INCOME_RATIO' in feature.upper():
+                recommendations.append("💰 Offer flexible payment plans or suggest a policy review for better value.")
+            
+            # Rule 3: New Customer Risk (Low Tenure)
+            if 'TENURE' in feature.upper() and value < 365: # e.g., less than a year
+                recommendations.append("👋 Proactively schedule a 'new customer check-in' call to build loyalty.")
+
+            # Rule 4: Loyal Customer Risk (High Tenure but still a risk factor)
+            if 'TENURE' in feature.upper() and value > 1825: # e.g., more than 5 years
+                recommendations.append("🏆 Offer a long-term loyalty reward, like a complimentary service.")
+            
+            # Rule 5: Location-based Risk
+            if 'LOCATION_CLUSTER' in feature.upper():
+                recommendations.append("🗺️ Investigate regional competition and consider a location-specific promotion.")
+
+        # --- NEW GENERAL RECOMMENDATIONS BASED ON RISK ---
+        if probability >= 0.7:
+            recommendations.append("🚨 URGENT: This is a critical risk customer. Personal outreach required within 24 hours.")
+        elif probability >= 0.5:
+            recommendations.append("📞 This is a high-risk customer. Add to this week's retention campaign call list.")
         
-        return list(set(recommendations)) if recommendations else ["Monitor customer engagement for any changes."]
+        # Return a unique list of recommendations
+        if recommendations:
+            return list(set(recommendations))
+        else:
+            return ["Monitor customer engagement for any changes."]
 
     def _format_feature_value(self, value: Any) -> str:
         if isinstance(value, (int, np.integer)): return str(value)
@@ -257,7 +292,7 @@ def main():
     
     try:
         # <-- THIS LINE IS CHANGED to load only 2,000 records -->
-        all_customer_data = pd.read_csv('processed_features.csv').head(10000)
+        all_customer_data = pd.read_csv('processed_features.csv').head(2000)
         print(f"✅ Loaded a sample of {len(all_customer_data)} customer records.")
     except FileNotFoundError:
         print("❌ `processed_features.csv` not found. Please run preprocessing.py first.")
@@ -272,7 +307,7 @@ def main():
     # <-- THIS LINE IS CHANGED to save to a different file -->
     all_explanations = engine.batch_explain(
         all_customer_data,
-        save_path='sample_10k_explanations.json'
+        save_path='sample_2k_explanations.json'
     )
 
     print("\n" + "=" * 70)
@@ -288,7 +323,7 @@ def main():
     print("✅ SAMPLE ANALYSIS COMPLETE!")
     print("=" * 70)
     print("\n📊 A JSON with explanations for 2,000 customers has been saved to:")
-    print("   --> sample_10k_explanations.json")
+    print("   --> sample_2k_explanations.json")
 
 if __name__ == '__main__':
     main()
