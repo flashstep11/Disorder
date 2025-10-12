@@ -1,136 +1,157 @@
-# Churn Prediction Dashboard - Quick Start
+# 🛡️ ChurnShield AI: Explainable Churn Prediction Dashboard
 
-## 📦 Step 1: Prerequisites
-
-Install Node.js 16+ from [nodejs.org](https://nodejs.org/)
-
-Check if installed:
-bash
-node --version
-npm --version
-
+> **ChurnShield AI** is an end-to-end, production-ready prototype that predicts customer churn and explains *why*.  
+> It’s designed for non-technical business users — transforming a complex *black box* model into an **intuitive, interactive dashboard** for actionable retention insights.
 
 ---
 
-## 🚀 Step 2: First Time Setup
+## ✨ Key Features
 
-bash
-# 1. Navigate to frontend folder
-cd frontend
+### 📈 Accurate Churn Prediction
+- Powered by a **hyperparameter-tuned LightGBM** model.  
+- Classifies customers into **Low**, **Moderate**, and **High** risk categories.  
+- Achieves **AUC > 0.88** on validation data.
 
-# 2. Install dependencies
+### 🧠 Explainable AI (XAI)
+- Integrated with **SHAP (SHapley Additive exPlanations)**.  
+- Generates clear, human-readable reasons for each prediction.  
+- Visualizes which features increased or decreased a customer's churn risk.
+
+### 🔬 Individual "What-If" Simulator
+- Choose a high-risk customer and **modify key business levers** (e.g., annual premium).  
+- Observe **real-time updates** in the churn score for decision experimentation.
+
+### 🌍 Global Policy Simulator
+- Conduct **strategic-level experiments** (e.g., 10% premium reduction for all customers).  
+- See how policy changes impact **overall churn risk distribution**.
+
+### 📊 Interactive Dashboard
+- Built with **React**, **Tailwind CSS**, and **Recharts**.  
+- Features a clean, responsive design with intuitive charts and data tables.
+
+### ✅ Proven Accuracy
+- Validation script ensures model fairness and reliability on **imbalanced data**.  
+- Uses key metrics like **ROC-AUC**, **Balanced Accuracy**, and **F1-score**.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technology |
+|-----------|-------------|
+| **Frontend** | React.js, Tailwind CSS, Recharts, Lucide-React |
+| **Backend** | Python, Flask |
+| **Machine Learning** | Scikit-learn, LightGBM, Pandas, NumPy |
+| **Explainability** | SHAP (SHapley Additive exPlanations) |
+
+---
+
+## 🚀 Setup and Running Instructions
+
+### 🔧 Prerequisites
+- **Python:** ≥ 3.8  
+- **Node.js:** ≥ 16  
+- **Dataset:** Place your raw CSV files (`customer.csv`, `demographic.csv`, etc.) inside a folder named `archive/` in the project root.
+
+---
+
+### 🧩 1. Backend Setup (Flask API)
+
+```bash
+# 1. Create a virtual environment
+python -m venv venv
+
+# 2. Activate the environment
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Preprocess the raw data
+python preprocessing.py
+# → Creates `processed_features.csv` and `processed_target.csv`
+
+# 5. Train the model
+python train.py
+# → Saves `churn_model.pkl`
+
+# 6. Run the backend server
+python app.py
+# → Flask API available at: http://127.0.0.1:5000
+```
+
+Keep this terminal open — the backend must remain running.
+
+---
+
+### 💻 2. Frontend Setup (React UI)
+
+Open a **new terminal** in the same project root.
+
+```bash
+# 1. Install required Node.js packages
 npm install
 
-# 3. Run the app
-npm run dev
+# 2. Start the React development server
+npm start
+```
 
-
-Open *http://localhost:5173/* in your browser.
-
----
-
-## 🔄 Step 3: Running Again (After First Time)
-
-bash
-cd frontend
-npm run dev
-
+The app should automatically open in your browser at:  
+👉 **http://localhost:3000**
 
 ---
 
-## ⚠ If Something Breaks
+## 📁 Project Workflow
 
-bash
-cd frontend
-rm -rf node_modules package-lock.json
-npm install
-npm run dev
+### 🧹 **1. Preprocessing — `preprocessing.py`**
+- Loads, merges, and cleans data from `archive/`.  
+- Outputs:  
+  - `processed_features.csv`  
+  - `processed_target.csv`
 
+### 🧠 **2. Training — `train.py`**
+- Trains and tunes a **LightGBM** classifier.  
+- Exports the final model as `churn_model.pkl`.
+
+### ⚙️ **3. Backend — `app.py`**
+- Loads the trained model and processed data.  
+- Exposes API endpoints:
+  - `/analyze` → Get churn prediction + SHAP explanations  
+  - `/simulate` → Run “What-If” and policy simulations
+
+### 🖥️ **4. Frontend — `ChurnPredictionUI.js`**
+- Fetches data from backend APIs.  
+- Displays:
+  - Summary metrics  
+  - Risk-level charts  
+  - Interactive customer tables  
+  - Simulators for scenario exploration
 
 ---
 
-That's it! 🎉
+## 📊 Example Dashboard Preview
+
+| Feature | Description |
+|----------|-------------|
+| **Summary Cards** | Display churn distribution and model performance |
+| **Customer Table** | Filter by churn risk or demographic attributes |
+| **SHAP Explanations** | Visualize feature influence per customer |
+| **Simulators** | Adjust variables to see impact on churn score |
+
+---
+
+## 🧪 Validation Metrics
+
+| Metric | Description | Value |
+|--------|--------------|-------|
+| **ROC-AUC** | Measures discrimination ability | > 0.88 |
+| **Balanced Accuracy** | Handles imbalanced data | High |
+| **F1-Score** | Balance between precision & recall | Consistent |
+
+---
 
 
 
-🛡 ChurnShield AI: Explainable Churn Reasoning & Retention Insights
-
-Hackathon Submission for: AI Powered Churn Reasoning and Retention Insights for Auto Insurance
-
-ChurnShield AI is an end-to-end, production-ready prototype that leverages machine learning and explainable AI (XAI) to predict customer churn and provide actionable retention strategies. It's designed for non-technical business users, transforming a complex "black box" model into an intuitive, interactive dashboard that delivers clear, data-driven insights.
-
-✨ Key Features Implemented
-
-Our solution directly addresses the core challenges of the hackathon by providing a working web app that analyzes historical data, predicts churn with high accuracy, and explains its reasoning in plain language.
-
-    BULK CUSTOMER PREDICTION & ANALYSIS
-
-        Seamless Data Ingestion: The backend automatically handles extraction, merging, and feature engineering, mirroring the exact steps used for model training to ensure consistency and reliability.
-
-        Strategic Summary Dashboard: Upon processing, the dashboard immediately presents a high-level overview, showing the total number of customers analyzed and a breakdown of their calculated risk levels (High, Moderate, Low).
-
-INDIVIDUAL CUSTOMER DEEP DIVE WITH XAI
-
-    Interactive Customer Table: A clean, sortable table displays all customers from the uploaded batch, showing their ID, a precise churn probability score, and their categorized risk level.
-
-    Root Cause Analysis (The "Why"): Clicking on any customer reveals a detailed explanation of their churn score.
-
-        SHAP-Powered Visuals: A bar chart clearly visualizes the top features pushing the churn risk up (in red) or down (in green), providing instant insight.
-
-        Natural Language Reasoning: We've implemented a "Reasoning Generator" that creates a simple, auto-generated sentence explaining the primary reason for the prediction (e.g., “This customer has a HIGH churn risk (78.2%), driven primarily by their high Premium-to-Income Ratio.”).
-
-ACTIONABLE RETENTION STRATEGIES
-
-    Context-Aware Recommendations: For each high-risk customer, the system generates a list of concrete, actionable retention strategies tailored to their specific risk factors. This moves beyond prediction and into proactive intervention.
-
-    Targeted Actions: Instead of generic advice, the recommendations are specific. For example:
-
-        If risk is driven by high premium: "Review policy for potential safe driver or multi-car discounts."
-
-        If a new customer is at risk: "Proactively schedule a 'new customer check-in' call to build loyalty."
-
-RIGOROUS & UNBIASED ACCURACY (PROOF OF CORRECTNESS)
-
-    Dedicated Validation Suite: We created a generate_full_accuracy_report.py script that generates a comprehensive visual report (accuracy_report.png). This report proves the model's accuracy using unbiased metrics like ROC-AUC (0.88+) and Balanced Accuracy, which are essential for imbalanced datasets like churn.
-
-    Robustness & Fairness: The validation process includes 5-fold cross-validation to ensure the model is stable and not overfit, and a calibration curve to verify the reliability of its probability scores. This directly addresses the hackathon's evaluation criteria for "Accuracy & Reliability" and "handling of imbalanced data."
-
-🏗 Project Architecture
-
-Our solution is broken into distinct, modular components as required by the hackathon guidelines.
-
-    Frontend (React JS): A modern, responsive user interface that handles file uploads and displays predictions and explanations in an intuitive way.
-
-    Backend (Python/Flask): A robust API that manages data processing, runs the machine learning model, and serves the explainability insights generated by the EAI engine.
-
-    ML & EAI Core (Python):
-
-        A LightGBM model, hyperparameter-tuned with Optuna, trained on preprocessed data to handle class imbalance effectively using scale_pos_weight.
-
-        Our custom ChurnExplainabilityEngine which uses SHAP to generate feature contributions and provides the logic for natural language reasoning and recommendations.
-
-🛠 Technology Stack
-
-    Frontend:              React JS, Axios, Chart.js, Tailwind CSS
-
-    Backend:               Python, Flask
-
-    Machine Learning:      Scikit-learn, LightGBM, Pandas, NumPy, Optuna
-
-    Explainability (XAI):  SHAP
-
-    Data Validation:       Matplotlib, Seaborn
-
-🚀 Getting Started
-
-🏆 How We Addressed the Hackathon Criteria
-
-    Innovation & Creativity: Our Natural Language Reasoning and context-aware recommendations provide a novel approach to making complex XAI results truly accessible and actionable for business users.
-
-    Technical Implementation: We used an industry-standard LightGBM model, systematic hyperparameter tuning with Optuna, and a robust SHAP-based explainability engine, demonstrating a deep application of AI/ML.
-
-    Accuracy & Reliability: Our dedicated validation script proves high accuracy with unbiased metrics (ROC-AUC, Balanced Accuracy) and confirms robustness through 5-fold cross-validation, explicitly addressing the need to avoid overfitting and handle imbalanced data.
-
-    Usability & Explainability: The React dashboard is the centerpiece of our solution, designed specifically for non-technical users. It transforms complex data into simple charts, text, and actionable recommendations, moving far beyond a "black box".
-
-    Scalability & Realism: The batch-processing backend and modular architecture are designed to scale. The entire workflow, from data ingestion to providing retention strategies, is a realistic solution for a real-world business context.
