@@ -72,7 +72,7 @@ networkx==3.5
 notebook_shim==0.2.4
 numba==0.62.1
 numpy==2.3.3
-nvidia-nccl-cu12==2.28.3
+# nvidia-nccl-cu12==2.28.3
 packaging==25.0
 pandas==2.3.3
 pandocfilters==1.5.1

@@ -1,0 +1,26 @@
+# Virtual Environments
+venv/
+myenv/
+env/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Data Files
+*.csv
+*.xlsx
+data/
+
+# Environment Variables
+.env
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
